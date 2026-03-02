@@ -3,5 +3,25 @@
   hosts : webservers
   gather_facts : yes
   become : yes
-  roles:
-    - grafana
+  # roles :
+  #   - grafana
+  tasks:
+    - name: Install Tools
+      dnf:
+        name:
+          - curl
+          - wget
+          - jq
+          - unzip
+          - zip
+        state: latest
+      become: yes
+    - name: add Grafana repository
+      ansible.builtin.yum_repository:
+        name: grafana
+        description: Grafana Repository
+        baseurl: https://packages.grafana.com/oss/rpm
+        gpgkey: https://packages.grafana.com/gpg.key
+        enabled: yes
+        state: present
+      become: yes
