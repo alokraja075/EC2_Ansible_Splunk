@@ -1,0 +1,26 @@
+---
+- name: Install tools
+  ansible.builtin.dnf:
+    name: "{{ grafana_tools_packages }}"
+    state: latest
+
+- name: Add Grafana repository
+  ansible.builtin.yum_repository:
+    name: "{{ grafana_repo_name }}"
+    description: "{{ grafana_repo_description }}"
+    baseurl: "{{ grafana_repo_baseurl }}"
+    gpgkey: "{{ grafana_repo_gpgkey }}"
+    enabled: true
+    gpgcheck: true
+    state: present
+
+- name: Install Grafana
+  ansible.builtin.dnf:
+    name: "{{ grafana_package_name }}"
+    state: present
+
+- name: Enable and start Grafana
+  ansible.builtin.systemd:
+    name: "{{ grafana_service_name }}"
+    state: started
+    enabled: true
